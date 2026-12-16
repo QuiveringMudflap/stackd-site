@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackd — Websites for Local Service Businesses</title>
+<meta name="description" content="Stackd builds and manages professional websites for landscapers, contractors, and local trades. Get found online, capture leads 24/7, and look established. Monthly plans, no long-term contracts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f0e;
+    --bg-2:#141817;
+    --surface:#191e1c;
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.06);
+    --ink:#f2f5f3;
+    --ink-soft:#9aa5a0;
+    --ink-dim:#6b7570;
+    --lime:#b6f24a;
+    --lime-dim:#8fc22e;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--lime)}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.95rem;font-family:'Inter';cursor:pointer;border:none;transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-lime{background:var(--lime);color:#0d0f0e;box-shadow:0 8px 30px rgba(182,242,74,.22)}
+  .btn-lime:hover{background:#c4f76a}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:60;background:rgba(13,15,14,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:1.2rem}
+  .logo-mark{width:30px;height:30px;position:relative;flex:none}
+  .logo-mark span{position:absolute;left:0;right:0;height:5px;border-radius:2px;background:var(--lime)}
+  .logo-mark span:nth-child(1){top:4px;opacity:.4}
+  .logo-mark span:nth-child(2){top:12px;opacity:.7}
+  .logo-mark span:nth-child(3){top:20px;opacity:1}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav .btn{padding:10px 18px;font-size:.88rem}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* HERO */
+  .hero{position:relative;padding:120px 0 100px}
+  .hero-glow{position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(182,242,74,.14),transparent 62%);pointer-events:none;z-index:0}
+  .hero-inner{position:relative;z-index:1;max-width:820px}
+  .hero h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:700;margin-bottom:24px}
+  .hero h1 .hl{color:var(--lime)}
+  .hero p.lead{font-size:1.2rem;color:var(--ink-soft);max-width:600px;margin-bottom:36px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:52px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:28px;color:var(--ink-dim);font-size:.9rem}
+  .hero-meta div{display:flex;align-items:center;gap:9px}
+  .hero-meta svg{flex:none}
+
+  /* MARQUEE / trades */
+  .trades{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);background:var(--bg-2);padding:22px 0}
+  .trades-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+  .trades span{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);font-weight:500}
+  .trades .dot{width:4px;height:4px;border-radius:50%;background:var(--lime);opacity:.6}
+
+  /* SECTIONS */
+  section.blk{padding:100px 0}
+  .sec-head{max-width:620px;margin-bottom:60px}
+  .sec-head h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:700;margin-bottom:16px}
+  .sec-head p{color:var(--ink-soft);font-size:1.05rem}
+
+  /* PROBLEM stat row */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:760px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);padding:34px 30px}
+  .stat b{display:block;font-family:'Space Grotesk';font-size:2.6rem;font-weight:700;color:var(--lime);margin-bottom:8px;letter-spacing:-.03em}
+  .stat p{color:var(--ink-soft);font-size:.96rem}
+
+  /* WHAT WE DO */
+  .feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media(max-width:760px){.feat-grid{grid-template-columns:1fr}}
+  .feat{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);padding:32px 30px;transition:border-color .2s ease,transform .2s ease}
+  .feat:hover{border-color:rgba(182,242,74,.35);transform:translateY(-3px)}
+  .feat .ico{width:46px;height:46px;border-radius:12px;background:rgba(182,242,74,.12);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .feat h3{font-size:1.18rem;font-weight:600;margin-bottom:9px}
+  .feat p{color:var(--ink-soft);font-size:.95rem}
+
+  /* PROCESS */
+  .process{background:var(--bg-2)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding-top:28px}
+  .step .num{font-family:'Space Grotesk';font-size:.82rem;font-weight:600;color:var(--lime);letter-spacing:.1em;position:absolute;top:0;left:0}
+  .step::before{content:'';position:absolute;top:6px;left:34px;right:0;height:1px;background:var(--line-2)}
+  .step h3{font-size:1.15rem;font-weight:600;margin-bottom:8px;margin-top:6px}
+  .step p{color:var(--ink-soft);font-size:.94rem}
+
+  /* PRICING */
+  .price-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:760px}
+  @media(max-width:680px){.price-wrap{grid-template-columns:1fr}}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px 32px;position:relative}
+  .plan.feature{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 20px 50px rgba(182,242,74,.10)}
+  .plan .tag{position:absolute;top:20px;right:24px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0d0f0e;background:var(--lime);padding:4px 10px;border-radius:999px}
+  .plan h3{font-size:1.05rem;font-weight:600;color:var(--ink-soft);margin-bottom:14px}
+  .plan .amt{font-family:'Space Grotesk';font-size:3rem;font-weight:700;letter-spacing:-.03em;margin-bottom:4px}
+  .plan .amt small{font-size:1rem;color:var(--ink-dim);font-weight:400}
+  .plan .amt-sub{color:var(--ink-dim);font-size:.88rem;margin-bottom:26px}
+  .plan ul{list-style:none;margin-bottom:0}
+  .plan li{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px;font-size:.94rem;color:var(--ink-soft)}
+  .plan li svg{flex:none;margin-top:3px}
+
+  /* CTA */
+  .cta{position:relative;overflow:hidden}
+  .cta-card{position:relative;background:linear-gradient(135deg,#1a1f1c,#121613);border:1px solid var(--line);border-radius:24px;padding:64px 48px;text-align:center;overflow:hidden}
+  .cta-card .glow{position:absolute;bottom:-140px;left:50%;transform:translateX(-50%);width:600px;height:340px;background:radial-gradient(ellipse,rgba(182,242,74,.18),transparent 65%)}
+  .cta-card h2{position:relative;font-size:clamp(2rem,4.5vw,3rem);font-weight:700;margin-bottom:14px}
+  .cta-card p{position:relative;color:var(--ink-soft);max-width:480px;margin:0 auto 30px;font-size:1.05rem}
+  .cta-card .hero-ctas{position:relative;justify-content:center;margin-bottom:0}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line-2);padding:56px 0 34px;margin-top:0}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-bottom:40px}
+  .foot-top .logo{margin-bottom:14px}
+  .foot-blurb{color:var(--ink-dim);font-size:.92rem;max-width:280px}
+  .foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+  .foot-cols h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-dim);margin-bottom:14px;font-weight:600}
+  .foot-cols a{display:block;color:var(--ink-soft);font-size:.92rem;margin-bottom:9px}
+  .foot-cols a:hover{color:var(--lime)}
+  .foot-bottom{border-top:1px solid var(--line-2);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--ink-dim);font-size:.85rem}
+  .foot-bottom a{color:var(--ink-dim)}
+  .foot-bottom a:hover{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark"><span></span><span></span><span></span></span>
+      Stackd
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-lime" href="#contact">Get a free demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Websites for local service businesses</span>
+    <h1>Your business deserves to <span class="hl">show up.</span></h1>
+    <p class="lead">Stackd builds and manages professional websites for landscapers, contractors, and local trades — so you get found on Google, capture leads around the clock, and look every bit as established as you are.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-lime" href="#contact">Get a free demo site</a>
+      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+    </div>
+    <div class="hero-meta">
+      <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5l3 3L14 5.5" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Live in days, not months</div>
+      <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5l3 3L14 5.5" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> No long-term contract</div>
+      <div><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9.5l3 3L14 5.5" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> We handle everything</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADES STRIP -->
+<div class="trades">
+  <div class="wrap trades-inner">
+    <span>Landscaping</span><i class="dot"></i>
+    <span>Excavation</span><i class="dot"></i>
+    <span>Contracting</span><i class="dot"></i>
+    <span>Roofing</span><i class="dot"></i>
+    <span>Plumbing</span><i class="dot"></i>
+    <span>Fencing</span><i class="dot"></i>
+    <span>Paving</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="blk">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The problem</span>
+      <h2>Every day without a site, you're leaving work on the table.</h2>
+      <p>When someone searches for a local trade and you don't show up, they call whoever does. A site isn't vanity — it's the difference between being found and being missed.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>97%</b><p>of people search online to find a local business before they call.</p></div>
+      <div class="stat"><b>24/7</b><p>enquiries come in after hours — a site catches the ones a missed call loses.</p></div>
+      <div class="stat"><b>1 job</b><p>a month usually more than covers the entire cost of your site.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="blk" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What you get</span>
+      <h2>A complete online presence, fully managed.</h2>
+      <p>You run the business. We handle the website, the tech, and everything that keeps it working.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6f24a" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div>
+        <h3>A site built for your trade</h3>
+        <p>A fast, modern, mobile-ready website designed around what your customers actually need to see and do.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6f24a" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H8l-4 4z"/></svg></div>
+        <h3>24/7 lead capture</h3>
+        <p>A contact form and AI chat that catch enquiries any hour of the day, so leads land in your inbox instead of slipping away.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6f24a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg></div>
+        <h3>Local search setup</h3>
+        <p>Your site is built to show up when people in your area search for what you do, and to build authority over time.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6f24a" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 7.4H22l-6 4.5 2.3 7.1L12 16.6 5.7 21l2.3-7.1-6-4.5h7.6z"/></svg></div>
+        <h3>Reviews, front and center</h3>
+        <p>Your best Google reviews displayed right on the site, so new customers trust you before they even call.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6f24a" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/></svg></div>
+        <h3>Hosting &amp; maintenance</h3>
+        <p>We keep it online, fast, and up to date. Need a change? One message and it's handled — you never touch the tech.</p>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b6f24a" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0116 0M8 12a4 4 0 018 0M12 12h.01"/></svg></div>
+        <h3>Your own domain</h3>
+        <p>A clean web address that matches your business name — set up, connected, and managed for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="blk process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From first call to live site in days.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">STEP 01</span>
+        <h3>See your demo</h3>
+        <p>We build you a real demo site up front — free. You see exactly what you're getting before you decide anything.</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 02</span>
+        <h3>Make it yours</h3>
+        <p>Give us your details, photos, and services. We tailor the site to your business and connect your domain.</p>
+      </div>
+      <div class="step">
+        <span class="num">STEP 03</span>
+        <h3>Go live &amp; grow</h3>
+        <p>Your site goes live and starts working. We handle upkeep and changes while you get back to the job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="blk" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple monthly plans. No lock-in.</h2>
+      <p>Everything's included — design, hosting, maintenance, and support. Cancel anytime.</p>
+    </div>
+    <div class="price-wrap">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="amt">$197<small> /mo</small></div>
+        <div class="amt-sub">For trades getting online for the first time.</div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Professional website</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Hosting &amp; domain</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Contact form</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Maintenance &amp; support</li>
+        </ul>
+      </div>
+      <div class="plan feature">
+        <span class="tag">Most popular</span>
+        <h3>Growth</h3>
+        <div class="amt">$297<small> /mo</small></div>
+        <div class="amt-sub">For trades that want to get found and capture more.</div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Starter</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 24/7 AI chat &amp; lead capture</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Local search optimization</li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#b6f24a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Google reviews on-site</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="blk cta" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="glow"></div>
+      <h2>See a free demo of your site.</h2>
+      <p>No cost, no commitment. We'll build a real preview for your business — you decide if it's worth keeping.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-lime" href="mailto:hello@stackd.studio">Request your demo</a>
+        <a class="btn btn-ghost" href="mailto:hello@stackd.studio">hello@stackd.studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark"><span></span><span></span><span></span></span> Stackd</a>
+        <p class="foot-blurb">Websites for local service businesses. Get found, capture leads, and look established.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Company</h4>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div>
+          <h4>Get started</h4>
+          <a href="#contact">Free demo</a>
+          <a href="mailto:hello@stackd.studio">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 Stackd. All rights reserved.</span>
+      <span>Based in British Columbia, Canada</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
